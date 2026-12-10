@@ -1,0 +1,558 @@
+{
+ "angklung": [
+  {
+   "id": "besar_2_tingkat",
+   "images": [
+    {
+     "src": "img/angklung--besar_2_tingkat--01_angklung_besar_2_tingkat.webp",
+     "kind": "photo"
+    },
+    {
+     "src": "img/angklung--besar_2_tingkat--1_hero.webp",
+     "kind": "1_hero"
+    },
+    {
+     "src": "img/angklung--besar_2_tingkat--2_ukuran.webp",
+     "kind": "2_ukuran"
+    },
+    {
+     "src": "img/angklung--besar_2_tingkat--3_detail.webp",
+     "kind": "3_detail"
+    }
+   ]
+  },
+  {
+   "id": "mini_8_nada",
+   "images": [
+    {
+     "src": "img/angklung--mini_8_nada--03_angklung_mini_8_nada.webp",
+     "kind": "photo"
+    },
+    {
+     "src": "img/angklung--mini_8_nada--1_hero.webp",
+     "kind": "1_hero"
+    },
+    {
+     "src": "img/angklung--mini_8_nada--2_ukuran.webp",
+     "kind": "2_ukuran"
+    },
+    {
+     "src": "img/angklung--mini_8_nada--3_detail.webp",
+     "kind": "3_detail"
+    }
+   ]
+  },
+  {
+   "id": "sedang_fullset",
+   "images": [
+    {
+     "src": "img/angklung--sedang_fullset--02_angklung_sedang_fullset.webp",
+     "kind": "photo"
+    },
+    {
+     "src": "img/angklung--sedang_fullset--1_hero.webp",
+     "kind": "1_hero"
+    },
+    {
+     "src": "img/angklung--sedang_fullset--2_ukuran.webp",
+     "kind": "2_ukuran"
+    },
+    {
+     "src": "img/angklung--sedang_fullset--3_detail.webp",
+     "kind": "3_detail"
+    }
+   ]
+  }
+ ],
+ "bedug": [
+  {
+   "id": "mini_sepasang_merah_ukir",
+   "images": [
+    {
+     "src": "img/bedug--mini_sepasang_merah_ukir--16_bedug_mini_sepasang_merah_ukir.webp",
+     "kind": "photo"
+    },
+    {
+     "src": "img/bedug--mini_sepasang_merah_ukir--1_hero.webp",
+     "kind": "1_hero"
+    },
+    {
+     "src": "img/bedug--mini_sepasang_merah_ukir--2_ukuran.webp",
+     "kind": "2_ukuran"
+    },
+    {
+     "src": "img/bedug--mini_sepasang_merah_ukir--3_detail.webp",
+     "kind": "3_detail"
+    }
+   ]
+  },
+  {
+   "id": "tali_merah_ukir",
+   "images": [
+    {
+     "src": "img/bedug--tali_merah_ukir--12_jimbe_bedug_tali_merah_ukir.webp",
+     "kind": "photo"
+    },
+    {
+     "src": "img/bedug--tali_merah_ukir--1_hero.webp",
+     "kind": "1_hero"
+    },
+    {
+     "src": "img/bedug--tali_merah_ukir--2_ukuran.webp",
+     "kind": "2_ukuran"
+    },
+    {
+     "src": "img/bedug--tali_merah_ukir--3_detail.webp",
+     "kind": "3_detail"
+    }
+   ]
+  }
+ ],
+ "darbuka": [
+  {
+   "id": "baut_luar",
+   "images": [
+    {
+     "src": "img/darbuka--baut_luar--08_darbuka_baut_luar.webp",
+     "kind": "photo"
+    },
+    {
+     "src": "img/darbuka--baut_luar--1_hero.webp",
+     "kind": "1_hero"
+    },
+    {
+     "src": "img/darbuka--baut_luar--2_ukuran.webp",
+     "kind": "2_ukuran"
+    },
+    {
+     "src": "img/darbuka--baut_luar--3_detail.webp",
+     "kind": "3_detail"
+    }
+   ]
+  },
+  {
+   "id": "biru_krem_emas",
+   "images": [
+    {
+     "src": "img/darbuka--biru_krem_emas--10_darbuka_biru_krem_emas.webp",
+     "kind": "photo"
+    },
+    {
+     "src": "img/darbuka--biru_krem_emas--1_hero.webp",
+     "kind": "1_hero"
+    },
+    {
+     "src": "img/darbuka--biru_krem_emas--2_ukuran.webp",
+     "kind": "2_ukuran"
+    },
+    {
+     "src": "img/darbuka--biru_krem_emas--3_detail.webp",
+     "kind": "3_detail"
+    }
+   ]
+  },
+  {
+   "id": "hijau_silver_mandala",
+   "images": [
+    {
+     "src": "img/darbuka--hijau_silver_mandala--11_darbuka_hijau_silver_mandala.webp",
+     "kind": "photo"
+    },
+    {
+     "src": "img/darbuka--hijau_silver_mandala--1_hero.webp",
+     "kind": "1_hero"
+    },
+    {
+     "src": "img/darbuka--hijau_silver_mandala--2_ukuran.webp",
+     "kind": "2_ukuran"
+    },
+    {
+     "src": "img/darbuka--hijau_silver_mandala--3_detail.webp",
+     "kind": "3_detail"
+    }
+   ]
+  },
+  {
+   "id": "hitam_silver_hijau",
+   "images": [
+    {
+     "src": "img/darbuka--hitam_silver_hijau--07_darbuka_hitam_silver_hijau.webp",
+     "kind": "photo"
+    },
+    {
+     "src": "img/darbuka--hitam_silver_hijau--1_hero.webp",
+     "kind": "1_hero"
+    },
+    {
+     "src": "img/darbuka--hitam_silver_hijau--2_ukuran.webp",
+     "kind": "2_ukuran"
+    },
+    {
+     "src": "img/darbuka--hitam_silver_hijau--3_detail.webp",
+     "kind": "3_detail"
+    }
+   ]
+  },
+  {
+   "id": "kayu_merah_baut_dalam",
+   "images": [
+    {
+     "src": "img/darbuka--kayu_merah_baut_dalam--13_darbuka_kayu_merah_baut_dalam.webp",
+     "kind": "photo"
+    },
+    {
+     "src": "img/darbuka--kayu_merah_baut_dalam--1_hero.webp",
+     "kind": "1_hero"
+    },
+    {
+     "src": "img/darbuka--kayu_merah_baut_dalam--2_ukuran.webp",
+     "kind": "2_ukuran"
+    },
+    {
+     "src": "img/darbuka--kayu_merah_baut_dalam--3_detail.webp",
+     "kind": "3_detail"
+    }
+   ]
+  },
+  {
+   "id": "kayu_merah_baut_luar",
+   "images": [
+    {
+     "src": "img/darbuka--kayu_merah_baut_luar--14_darbuka_kayu_merah_baut_luar.webp",
+     "kind": "photo"
+    },
+    {
+     "src": "img/darbuka--kayu_merah_baut_luar--1_hero.webp",
+     "kind": "1_hero"
+    },
+    {
+     "src": "img/darbuka--kayu_merah_baut_luar--2_ukuran.webp",
+     "kind": "2_ukuran"
+    },
+    {
+     "src": "img/darbuka--kayu_merah_baut_luar--3_detail.webp",
+     "kind": "3_detail"
+    }
+   ]
+  },
+  {
+   "id": "mandala_biru_hitam",
+   "images": [
+    {
+     "src": "img/darbuka--mandala_biru_hitam--09_darbuka_mandala_biru_hitam.webp",
+     "kind": "photo"
+    },
+    {
+     "src": "img/darbuka--mandala_biru_hitam--1_hero.webp",
+     "kind": "1_hero"
+    },
+    {
+     "src": "img/darbuka--mandala_biru_hitam--2_ukuran.webp",
+     "kind": "2_ukuran"
+    },
+    {
+     "src": "img/darbuka--mandala_biru_hitam--3_detail.webp",
+     "kind": "3_detail"
+    }
+   ]
+  }
+ ],
+ "keprak": [
+  {
+   "id": "mika_powerbeat_hijau_hitam",
+   "images": [
+    {
+     "src": "img/keprak--mika_powerbeat_hijau_hitam--19_keprak_mika_powerbeat_hijau_hitam.webp",
+     "kind": "photo"
+    },
+    {
+     "src": "img/keprak--mika_powerbeat_hijau_hitam--1_hero.webp",
+     "kind": "1_hero"
+    },
+    {
+     "src": "img/keprak--mika_powerbeat_hijau_hitam--2_ukuran.webp",
+     "kind": "2_ukuran"
+    },
+    {
+     "src": "img/keprak--mika_powerbeat_hijau_hitam--3_detail.webp",
+     "kind": "3_detail"
+    }
+   ]
+  }
+ ],
+ "rebana": [
+  {
+   "id": "baut_biru_multi_ukuran",
+   "images": [
+    {
+     "src": "img/rebana--baut_biru_multi_ukuran--06_rebana_baut_biru_multi_ukuran.webp",
+     "kind": "photo"
+    },
+    {
+     "src": "img/rebana--baut_biru_multi_ukuran--1_hero.webp",
+     "kind": "1_hero"
+    },
+    {
+     "src": "img/rebana--baut_biru_multi_ukuran--2_ukuran.webp",
+     "kind": "2_ukuran"
+    },
+    {
+     "src": "img/rebana--baut_biru_multi_ukuran--3_detail.webp",
+     "kind": "3_detail"
+    }
+   ]
+  },
+  {
+   "id": "baut_biru_sepasang",
+   "images": [
+    {
+     "src": "img/rebana--baut_biru_sepasang--05_rebana_baut_biru_sepasang.webp",
+     "kind": "photo"
+    },
+    {
+     "src": "img/rebana--baut_biru_sepasang--1_hero.webp",
+     "kind": "1_hero"
+    },
+    {
+     "src": "img/rebana--baut_biru_sepasang--2_ukuran.webp",
+     "kind": "2_ukuran"
+    },
+    {
+     "src": "img/rebana--baut_biru_sepasang--3_detail.webp",
+     "kind": "3_detail"
+    }
+   ]
+  },
+  {
+   "id": "hadroh_hitam_list_putih",
+   "images": [
+    {
+     "src": "img/rebana--hadroh_hitam_list_putih--18_rebana_hadroh_hitam_list_putih.webp",
+     "kind": "photo"
+    },
+    {
+     "src": "img/rebana--hadroh_hitam_list_putih--1_hero.webp",
+     "kind": "1_hero"
+    },
+    {
+     "src": "img/rebana--hadroh_hitam_list_putih--2_ukuran.webp",
+     "kind": "2_ukuran"
+    },
+    {
+     "src": "img/rebana--hadroh_hitam_list_putih--3_detail.webp",
+     "kind": "3_detail"
+    }
+   ]
+  },
+  {
+   "id": "hadroh_multi_ukuran",
+   "images": [
+    {
+     "src": "img/rebana--hadroh_multi_ukuran--04_rebana_hadroh_multi_ukuran.webp",
+     "kind": "photo"
+    },
+    {
+     "src": "img/rebana--hadroh_multi_ukuran--1_hero.webp",
+     "kind": "1_hero"
+    },
+    {
+     "src": "img/rebana--hadroh_multi_ukuran--2_ukuran.webp",
+     "kind": "2_ukuran"
+    },
+    {
+     "src": "img/rebana--hadroh_multi_ukuran--3_detail.webp",
+     "kind": "3_detail"
+    }
+   ]
+  },
+  {
+   "id": "hadroh_sepasang_besar_kecil",
+   "images": [
+    {
+     "src": "img/rebana--hadroh_sepasang_besar_kecil--1_hero.webp",
+     "kind": "1_hero"
+    },
+    {
+     "src": "img/rebana--hadroh_sepasang_besar_kecil--21_rebana_hadroh_sepasang_besar_kecil.webp",
+     "kind": "photo"
+    },
+    {
+     "src": "img/rebana--hadroh_sepasang_besar_kecil--2_ukuran.webp",
+     "kind": "2_ukuran"
+    },
+    {
+     "src": "img/rebana--hadroh_sepasang_besar_kecil--3_detail.webp",
+     "kind": "3_detail"
+    }
+   ]
+  },
+  {
+   "id": "hadroh_set_4_tumpuk",
+   "images": [
+    {
+     "src": "img/rebana--hadroh_set_4_tumpuk--1_hero.webp",
+     "kind": "1_hero"
+    },
+    {
+     "src": "img/rebana--hadroh_set_4_tumpuk--20_rebana_hadroh_set_4_tumpuk.webp",
+     "kind": "photo"
+    },
+    {
+     "src": "img/rebana--hadroh_set_4_tumpuk--2_ukuran.webp",
+     "kind": "2_ukuran"
+    },
+    {
+     "src": "img/rebana--hadroh_set_4_tumpuk--3_detail.webp",
+     "kind": "3_detail"
+    }
+   ]
+  },
+  {
+   "id": "kencer_cokelat_ukir_ungu",
+   "images": [
+    {
+     "src": "img/rebana--kencer_cokelat_ukir_ungu--1_hero.webp",
+     "kind": "1_hero"
+    },
+    {
+     "src": "img/rebana--kencer_cokelat_ukir_ungu--25_rebana_kencer_cokelat_ukir_ungu.webp",
+     "kind": "photo"
+    },
+    {
+     "src": "img/rebana--kencer_cokelat_ukir_ungu--2_ukuran.webp",
+     "kind": "2_ukuran"
+    },
+    {
+     "src": "img/rebana--kencer_cokelat_ukir_ungu--3_detail.webp",
+     "kind": "3_detail"
+    }
+   ]
+  },
+  {
+   "id": "kencer_hijau_polos",
+   "images": [
+    {
+     "src": "img/rebana--kencer_hijau_polos--17_rebana_kencer_hijau_polos.webp",
+     "kind": "photo"
+    },
+    {
+     "src": "img/rebana--kencer_hijau_polos--1_hero.webp",
+     "kind": "1_hero"
+    },
+    {
+     "src": "img/rebana--kencer_hijau_polos--2_ukuran.webp",
+     "kind": "2_ukuran"
+    },
+    {
+     "src": "img/rebana--kencer_hijau_polos--3_detail.webp",
+     "kind": "3_detail"
+    }
+   ]
+  },
+  {
+   "id": "kencer_hitam_kuningan",
+   "images": [
+    {
+     "src": "img/rebana--kencer_hitam_kuningan--1_hero.webp",
+     "kind": "1_hero"
+    },
+    {
+     "src": "img/rebana--kencer_hitam_kuningan--22_rebana_kencer_hitam_kuningan.webp",
+     "kind": "photo"
+    },
+    {
+     "src": "img/rebana--kencer_hitam_kuningan--2_ukuran.webp",
+     "kind": "2_ukuran"
+    },
+    {
+     "src": "img/rebana--kencer_hitam_kuningan--3_detail.webp",
+     "kind": "3_detail"
+    }
+   ]
+  },
+  {
+   "id": "kencer_hitam_list_putih",
+   "images": [
+    {
+     "src": "img/rebana--kencer_hitam_list_putih--1_hero.webp",
+     "kind": "1_hero"
+    },
+    {
+     "src": "img/rebana--kencer_hitam_list_putih--26_rebana_kencer_hitam_list_putih.webp",
+     "kind": "photo"
+    },
+    {
+     "src": "img/rebana--kencer_hitam_list_putih--2_ukuran.webp",
+     "kind": "2_ukuran"
+    },
+    {
+     "src": "img/rebana--kencer_hitam_list_putih--3_detail.webp",
+     "kind": "3_detail"
+    }
+   ]
+  },
+  {
+   "id": "kencer_tosca_garis_hitam",
+   "images": [
+    {
+     "src": "img/rebana--kencer_tosca_garis_hitam--1_hero.webp",
+     "kind": "1_hero"
+    },
+    {
+     "src": "img/rebana--kencer_tosca_garis_hitam--23_rebana_kencer_tosca_garis_hitam.webp",
+     "kind": "photo"
+    },
+    {
+     "src": "img/rebana--kencer_tosca_garis_hitam--2_ukuran.webp",
+     "kind": "2_ukuran"
+    },
+    {
+     "src": "img/rebana--kencer_tosca_garis_hitam--3_detail.webp",
+     "kind": "3_detail"
+    }
+   ]
+  },
+  {
+   "id": "kompang_dalam_tosca",
+   "images": [
+    {
+     "src": "img/rebana--kompang_dalam_tosca--15_rebana_kompang_dalam_tosca.webp",
+     "kind": "photo"
+    },
+    {
+     "src": "img/rebana--kompang_dalam_tosca--1_hero.webp",
+     "kind": "1_hero"
+    },
+    {
+     "src": "img/rebana--kompang_dalam_tosca--2_ukuran.webp",
+     "kind": "2_ukuran"
+    },
+    {
+     "src": "img/rebana--kompang_dalam_tosca--3_detail.webp",
+     "kind": "3_detail"
+    }
+   ]
+  },
+  {
+   "id": "kompang_hitam_dalam_tosca",
+   "images": [
+    {
+     "src": "img/rebana--kompang_hitam_dalam_tosca--1_hero.webp",
+     "kind": "1_hero"
+    },
+    {
+     "src": "img/rebana--kompang_hitam_dalam_tosca--24_rebana_kompang_hitam_dalam_tosca.webp",
+     "kind": "photo"
+    },
+    {
+     "src": "img/rebana--kompang_hitam_dalam_tosca--2_ukuran.webp",
+     "kind": "2_ukuran"
+    },
+    {
+     "src": "img/rebana--kompang_hitam_dalam_tosca--3_detail.webp",
+     "kind": "3_detail"
+    }
+   ]
+  }
+ ]
+}

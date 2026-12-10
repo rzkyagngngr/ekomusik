@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>model viewer</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #f4f2ec; }
+    canvas { display: block; }
+    #label { position: fixed; top: 12px; left: 12px; font: 14px monospace; color: #333; }
+  </style>
+</head>
+<body>
+  <div id="label"></div>
+  <script type="module">
+    import * as THREE from 'three';
+    import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+    import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js';
+    import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+    import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
+
+    const params = new URLSearchParams(location.search);
+    const file = params.get('m') || 'tripo-a';
+    document.getElementById('label').textContent = file;
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setSize(innerWidth, innerHeight);
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    document.body.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color('#f4f2ec');
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
+    const key = new THREE.DirectionalLight('#ffffff', 1.6);
+    key.position.set(3, 5, 4);
+    scene.add(key);
+
+    const camera = new THREE.PerspectiveCamera(38, innerWidth / innerHeight, 0.1, 100);
+
+    const draco = new DRACOLoader();
+    draco.setDecoderPath('/draco/');
+    const loader = new GLTFLoader();
+    loader.setDRACOLoader(draco);
+    loader.setMeshoptDecoder(MeshoptDecoder);
+
+    let model = null;
+    addEventListener('error', (e) => { document.getElementById('label').textContent = 'ERR: ' + e.message; });
+    console.log('loading', file);
+    loader.load(`/models/${file}.glb`, (gltf) => {
+      console.log('loaded ok', file);
+      document.getElementById('label').textContent = file + ' loaded';
+      model = gltf.scene;
+      // normalisasi: pusatkan ke origin, skala ke tinggi 2 unit
+      const box = new THREE.Box3().setFromObject(model);
+      const size = box.getSize(new THREE.Vector3());
+      const center = box.getCenter(new THREE.Vector3());
+      const s = 2 / Math.max(size.x, size.y, size.z);
+      model.scale.setScalar(s);
+      model.position.sub(center.multiplyScalar(s));
+      scene.add(model);
+      camera.position.set(0, 0.3, 3.4);
+      camera.lookAt(0, 0, 0);
+    }, (ev) => { if (ev && ev.lengthComputable) console.log('progress', ev.loaded); }, (err) => { console.log('LOAD ERR', err && err.message || err); document.getElementById('label').textContent = 'LOAD ERR: ' + (err && err.message || err); });
+
+    const angle = parseFloat(params.get('rot') || '0.6');
+    renderer.setAnimationLoop(() => {
+      if (model) model.rotation.y = angle;
+      renderer.render(scene, camera);
+    });
+  </script>
+</body>
+</html>

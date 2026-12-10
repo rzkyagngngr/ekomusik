@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EKO MUSIK — Rebana, Hadroh &amp; Perkusi Islami</title>
+  <meta name="description" content="EKO MUSIK — galeri perkusi Islami: rebana, bedug, darbuka, keprak, angklung. Dibuat dengan tangan, disetel dengan telinga." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%230B5C3F' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%230B5C3F'/%3E%3C/svg%3E" />
+  <script>
+    // tema sebelum paint, hindari flash
+    (function(){try{var q=new URLSearchParams(location.search).get('theme');var t=q||localStorage.getItem('eko-theme');if(!t){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.dataset.theme=t}catch(e){}})()
+  </script>
+</head>
+<body>
+  <canvas id="stage" aria-hidden="true"></canvas>
+
+  <header class="topbar">
+    <a class="brand" href="#top">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="16" cy="16" r="5" fill="currentColor"/></svg>
+      <span>EKO<b>MUSIK</b></span>
+    </a>
+    <nav class="topnav">
+      <a href="#instrumen">Instrumen</a>
+      <a href="#galeri">Galeri</a>
+      <a href="#kontak">Kontak</a>
+    </nav>
+    <button id="theme-toggle" class="theme-toggle" aria-label="Ganti tema">
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+    </button>
+  </header>
+
+  <main id="top">
+    <!-- ============ HERO / MODEL REEL ============ -->
+    <section class="reel" id="reel">
+      <div class="reel-track">
+        <div class="ornament" aria-hidden="true"></div>
+
+        <div class="reel-act" data-act="0">
+          <p class="kicker">Perkusi Islami · Buatan Tangan</p>
+          <h1 class="hero-title">EKO<br/>MUSIK</h1>
+          <p class="hero-sub">Rebana, bedug, darbuka — digulung dari kayu pilihan,<br/>disetel satu per satu sebelum berangkat.</p>
+          <p class="scroll-hint"><span class="mouse"></span>gulir perlahan</p>
+        </div>
+
+        <div class="reel-act" data-act="1">
+          <p class="kicker">01 — Rebana</p>
+          <h2 class="act-title">Frame yang<br/>menjawab telapak.</h2>
+          <p class="act-copy">Shell mahoni, membran kulit kambing, ring hijau khas bengkel.<br/>Baut kuningan menyetel tekanan per titik.</p>
+        </div>
+
+        <div class="reel-act" data-act="2">
+          <p class="kicker">02 — Darbuka</p>
+          <h2 class="act-title">Cawan yang<br/>bernyanyi tajam.</h2>
+          <p class="act-copy">Tek panas, dum dalam, ka yang melesat.<br/>Leher sempit untuk genggaman panjang tanpa lelah.</p>
+        </div>
+
+        <div class="reel-act" data-act="3">
+          <p class="kicker">03 — Bedug</p>
+          <h2 class="act-title">Bass yang<br/>memanggil.</h2>
+          <p class="act-copy">Barel kayu dengan tali silang — suaranya terdengar<br/>sebelum orangnya terlihat di ujung gang.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CHAPTERS PARALLAX ============ -->
+    <section class="chapters" id="instrumen">
+      <header class="section-head">
+        <p class="kicker">Koleksi</p>
+        <h2>Lima keluarga bunyi.</h2>
+      </header>
+      <div id="chapter-list"></div>
+    </section>
+
+    <!-- ============ CRAFT STRIP ============ -->
+    <section class="craft">
+      <div class="craft-grid">
+        <div class="craft-item"><span class="craft-num" data-count="12">0</span><span class="craft-label">tahun bengkel berdiri</span></div>
+        <div class="craft-item"><span class="craft-num" data-count="104">0</span><span class="craft-label">varian dalam katalog</span></div>
+        <div class="craft-item"><span class="craft-num" data-count="3">0</span><span class="craft-label">kali disetel sebelum kirim</span></div>
+        <div class="craft-item"><span class="craft-num" data-count="1">0</span><span class="craft-label">bengkel, bukan pabrik</span></div>
+      </div>
+    </section>
+
+    <!-- ============ GALERI ============ -->
+    <section class="gallery" id="galeri">
+      <header class="section-head">
+        <p class="kicker">Galeri</p>
+        <h2>Lihat lebih dekat.</h2>
+        <div class="chips" id="chips"></div>
+      </header>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <!-- ============ KONTAK ============ -->
+    <footer class="footer" id="kontak">
+      <div class="footer-inner">
+        <h2 class="footer-title">Mau dengar<br/>bunyinya dulu?</h2>
+        <p class="footer-copy">Tanya stok, ukuran, atau minta video bunyi — kami balas cepat di jam kerja.</p>
+        <div class="footer-cta">
+          <a class="btn btn-primary" href="https://wa.me/6281234567890" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="btn btn-ghost" href="https://shopee.co.id/ekomusik" target="_blank" rel="noopener">Toko Shopee</a>
+        </div>
+        <p class="footer-fine">EKO MUSIK — bengkel perkusi Islami · harga &amp; stok mengikuti toko resmi</p>
+      </div>
+    </footer>
+  </main>
+
+  <dialog id="lightbox">
+    <img alt="foto produk" />
+    <button class="lb-close" aria-label="Tutup">&times;</button>
+  </dialog>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
