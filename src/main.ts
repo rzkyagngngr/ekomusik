@@ -240,9 +240,9 @@ loader.setMeshoptDecoder(MeshoptDecoder);
 type Rig = { root: THREE.Group; spin: number; tilt: THREE.Euler };
 const rigs: Record<string, Rig> = {};
 const MODELS: Record<string, { url: string; tilt: [number, number, number]; spin: number; fit: number }> = {
-  rebana:  { url: '/models/tripo-b.glb', tilt: [0.9, 0, -0.22],  spin: 1.0, fit: 2.3 },
-  darbuka: { url: '/models/tripo-a.glb', tilt: [0, 0, 0],        spin: 1.0, fit: 2.6 },
-  bedug:   { url: '/models/tripo-c.glb', tilt: [0.1, 0, 0],      spin: 0.8, fit: 2.8 },
+  rebana:  { url: '/models/tripo-c.glb', tilt: [0.18, 0.55, -0.04], spin: 1.0, fit: 2.3 },
+  darbuka: { url: '/models/tripo-a.glb', tilt: [0.04, 0, -0.02], spin: 1.0, fit: 2.45 },
+  bedug:   { url: '/models/tripo-b.glb', tilt: [0.42, 0, -0.1],  spin: 0.8, fit: 2.3 },
 };
 
 await Promise.all(
@@ -268,6 +268,81 @@ await Promise.all(
   )
 );
 
+/* ================= INSTRUMENT SOUND ================= */
+type InstrumentName = 'rebana' | 'darbuka' | 'bedug';
+const SOUND_SRC: Record<InstrumentName, string> = {
+  rebana: '/audio/rebana.mp3',
+  darbuka: '/audio/darbuka.mp3',
+  bedug: '/audio/bedug.mp3',
+};
+const pulses: Record<InstrumentName, number> = { rebana: 0, darbuka: 0, bedug: 0 };
+const audioPools = {} as Record<InstrumentName, HTMLAudioElement[]>;
+const audioCursors: Record<InstrumentName, number> = { rebana: 0, darbuka: 0, bedug: 0 };
+
+function instrumentAudioPool(name: InstrumentName) {
+  audioPools[name] ??= Array.from({ length: 3 }, () => {
+    const audio = new Audio(SOUND_SRC[name]);
+    audio.preload = 'auto';
+    audio.volume = 0.88;
+    audio.load();
+    return audio;
+  });
+  return audioPools[name];
+}
+
+for (const name of Object.keys(SOUND_SRC) as InstrumentName[]) instrumentAudioPool(name);
+
+function playInstrumentSound(name: InstrumentName) {
+  const pool = instrumentAudioPool(name);
+  const audio = pool[audioCursors[name] % pool.length];
+  audioCursors[name] += 1;
+  audio.pause();
+  audio.currentTime = 0;
+  void audio.play().catch(() => {});
+}
+
+const raycaster = new THREE.Raycaster();
+const pointer = new THREE.Vector2();
+const pickBox = new THREE.Box3();
+const pickSphere = new THREE.Sphere();
+const pickCenter = new THREE.Vector3();
+function pickInstrument(clientX: number, clientY: number): InstrumentName | null {
+  pointer.set((clientX / innerWidth) * 2 - 1, -(clientY / innerHeight) * 2 + 1);
+  raycaster.setFromCamera(pointer, camera);
+  let best: { name: InstrumentName; distance: number } | null = null;
+  for (const name of Object.keys(rigs) as InstrumentName[]) {
+    const rig = rigs[name];
+    if (!rig?.root.visible) continue;
+    const hit = raycaster.intersectObject(rig.root, true)[0];
+    if (hit) {
+      if (!best || hit.distance < best.distance) best = { name, distance: hit.distance };
+      continue;
+    }
+
+    // fallback toleran: area dalam siluet bounding sphere tetap dianggap kena,
+    // supaya tap pada membran/permukaan berlubang tidak meleset.
+    pickBox.setFromObject(rig.root);
+    pickBox.getBoundingSphere(pickSphere);
+    pickCenter.copy(pickSphere.center).sub(raycaster.ray.origin);
+    const alongRay = pickCenter.dot(raycaster.ray.direction);
+    const missDistance = raycaster.ray.distanceToPoint(pickSphere.center);
+    if (alongRay > 0 && missDistance <= pickSphere.radius * 0.78) {
+      const distance = raycaster.ray.origin.distanceTo(pickSphere.center) + missDistance;
+      if (!best || distance < best.distance) best = { name, distance };
+    }
+  }
+  return best?.name ?? null;
+}
+
+addEventListener('click', (event) => {
+  const targetEl = event.target as HTMLElement | null;
+  if (targetEl?.closest('a, button, dialog, input, textarea, select')) return;
+  const name = pickInstrument(event.clientX, event.clientY);
+  if (!name) return;
+  pulses[name] = 1;
+  playInstrumentSound(name);
+}, { passive: true });
+
 /* ================= SCROLL ENGINE ================= */
 const reel = document.getElementById('reel')!;
 const acts = [...document.querySelectorAll<HTMLElement>('.reel-act')];
@@ -280,9 +355,11 @@ const ease = (t: number) => t * t * (3 - 2 * t);
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 
 const scrubParam = new URLSearchParams(location.search).get('scrub');
+let reelBottom = innerHeight;
 function reelProgress() {
   if (scrubParam !== null) return clamp01(parseFloat(scrubParam) || 0);
   const r = reel.getBoundingClientRect();
+  reelBottom = r.bottom;
   const total = r.height - innerHeight;
   return clamp01(-r.top / Math.max(1, total));
 }
@@ -302,31 +379,25 @@ function frame(t: number) {
 
   // --- body classes
   document.body.classList.toggle('scrolled', scrollY > 40);
-  document.body.classList.toggle('past-reel', target >= 0.995);
+  document.body.classList.toggle('past-reel', scrubParam === null && reelBottom < innerHeight * 0.45);
 
   // --- act text fade
-  const actCount = acts.length;
-  acts.forEach((a, i) => {
-    if (i === 0) {
-      const fade = clamp01(smooth * 8);
-      (a as HTMLElement).style.opacity = String(1 - fade);
-      (a as HTMLElement).style.transform = `translateY(${fade * -40}px)`;
-      return;
-    }
-    const start = (i - 0.5) / (actCount - 1) * 0.82 + 0.12;
-    const end = start + 0.22;
-    const local = clamp01((smooth - start) / (end - start));
-    const vis = local < 0.5 ? ease(local * 2) : ease((1 - local) * 2);
-    const show = smooth > start - 0.02 && (i === actCount - 1 ? true : smooth < end + 0.06);
-    (a as HTMLElement).style.opacity = show ? String(Math.min(1, vis * 1.6)) : '0';
-    (a as HTMLElement).style.transform = `translateY(${(1 - Math.min(1, vis * 1.6)) * 34}px)`;
+  acts.forEach((a) => {
+    const r = a.getBoundingClientRect();
+    const centerOffset = (r.top + r.height / 2 - innerHeight / 2) / (innerHeight / 2);
+    const vis = ease(clamp01(1 - Math.abs(centerOffset) * 0.65));
+    const opacity = Math.min(1, vis * 1.35);
+    (a as HTMLElement).style.opacity = String(opacity);
+    (a as HTMLElement).style.transform = `translateY(${(1 - opacity) * 26}px)`;
   });
 
   // --- model rig
   const time = t / 1000;
   const aspect = innerWidth / innerHeight;
-  const sideX = aspect > 1.1 ? 1.25 : 0;
-  const scaleBase = aspect > 1.1 ? 1 : 0.72;
+  const compact = aspect <= 1.1;
+  const sideX = compact ? 0.18 : 1.25;
+  const baseY = compact ? -0.58 : 0;
+  const scaleBase = compact ? 0.52 : 1;
 
   for (const [name, r] of Object.entries(rigs)) {
     const win = WINDOWS.find(([n]) => n === name)!;
@@ -340,19 +411,22 @@ function frame(t: number) {
 
     const local = clamp01((smooth - start) / (end - start));
     r.root.rotation.copy(r.tilt);
-    r.root.rotation.y += smooth * Math.PI * 2.6 * r.spin + time * 0.06;
+    r.root.rotation.y += (smooth * Math.PI * 2.6 + time * 0.06) * r.spin;
     const pop = ease(clamp01(vis * 1.4));
     r.root.position.set(
       sideX,
-      (1 - pop) * -2.4 + Math.sin(time * 0.9) * 0.045,
+      baseY + (1 - pop) * -2.4 + Math.sin(time * 0.9) * 0.045,
       0
     );
+    const hitPulse = pulses[name as InstrumentName] ?? 0;
     const s = scaleBase * (0.82 + pop * 0.18) * (name === 'rebana' ? 1.05 : 1.0);
-    r.root.scale.setScalar(s * (0.9 + local * 0.1));
+    r.root.scale.setScalar(s * (0.9 + local * 0.1) * (1 + hitPulse * 0.07));
+    pulses[name as InstrumentName] = hitPulse * 0.86;
   }
 
   // shadow follows active model
   shadow.position.x = sideX;
+  shadow.position.y = compact ? -1.42 : -1.35;
   (shadow.material as THREE.MeshBasicMaterial).opacity =
     document.documentElement.dataset.theme === 'dark' ? 0.55 : 0.35;
 
