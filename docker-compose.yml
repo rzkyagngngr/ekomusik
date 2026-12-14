@@ -1,0 +1,8 @@
+services:
+  web:
+    build: .
+    image: ekomusik:latest
+    container_name: ekomusik
+    ports:
+      - "114:80"
+    restart: unless-stopped

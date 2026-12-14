@@ -17,6 +17,215 @@ themeBtn.addEventListener('click', () => {
   try { localStorage.setItem('eko-theme', next); } catch {}
 });
 
+/* ================= LANGUAGE ================= */
+type Lang = 'id' | 'en';
+const I18N: Record<Lang, Record<string, unknown>> = {
+  id: {
+    meta: {
+      title: 'EKO MUSIK — Toko Musik Muslim Modern',
+      description: 'EKO MUSIK — toko musik muslim modern: rebana, gitar, sound system, dan perlengkapan musik. Stok jelas, bisa tanya dulu sebelum beli.',
+    },
+    nav: { instruments: 'Instrumen', process: 'Layanan', gallery: 'Galeri', contact: 'Kontak' },
+    hero: {
+      kicker: 'Toko Musik Muslim · Modern',
+      title: 'Musik untuk majelis,<br/><em>latihan, dan panggung.</em>',
+      sub: 'Rebana, gitar, sound system, dan perlengkapan musik — pilih alat yang sesuai, lalu tanyakan stoknya langsung.',
+      primary: 'Lihat koleksi',
+      secondary: 'Tanya stok',
+      hint: 'sentuh instrumen · gulir',
+    },
+    acts: {
+      rebana: {
+        kicker: '01 — Rebana',
+        title: 'Rebana untuk<br/>hadroh dan majelis.',
+        copy: 'Tersedia beberapa ukuran dan finishing. Cocok untuk pemakaian rutin majelis, sekolah, atau acara.',
+      },
+      darbuka: {
+        kicker: '02 — Darbuka',
+        title: 'Darbuka untuk<br/>ritme yang hidup.',
+        copy: 'Pilihan darbuka dengan respons cepat untuk latihan, pengiring qosidah, atau kebutuhan panggung.',
+      },
+      bedug: {
+        kicker: '03 — Bedug',
+        title: 'Bedug untuk<br/>masjid dan acara.',
+        copy: 'Tersedia pilihan bedug kayu dengan suara besar. Ukuran bisa disesuaikan dengan kebutuhan ruangan.',
+      },
+      angklung: {
+        kicker: '04 — Angklung',
+        title: 'Angklung untuk<br/>sekolah dan komunitas.',
+        copy: 'Satu tabung satu nada. Bisa dibeli satuan atau satu set — sentuh modelnya untuk mencoba bunyi.',
+      },
+    },
+    collection: {
+      kicker: 'Koleksi',
+      title: 'Pilihan instrumen di toko.',
+      copy: 'Selain perkusi tradisional, kami juga melayani kebutuhan gitar, sound system, dan perlengkapan pendukung. Tanyakan stok terbaru lewat WhatsApp.',
+    },
+    process: {
+      kicker: 'Layanan toko',
+      title: 'Belanja lebih mudah, dari pilih alat sampai siap dipakai.',
+      one: { title: 'Tentukan kebutuhan', copy: 'Untuk majelis, sekolah, latihan pribadi, atau sound acara — kami bantu arahkan pilihan yang sesuai.' },
+      two: { title: 'Cek stok dan ukuran', copy: 'Tanyakan varian, ukuran, warna, dan kisaran harga sebelum datang ke toko atau checkout online.' },
+      three: { title: 'Cek kondisi alat', copy: 'Alat dicek kelengkapan dan kondisi dasarnya sebelum diserahkan atau dikirim.' },
+      four: { title: 'Ambil atau kirim', copy: 'Bisa datang langsung ke toko, belanja lewat Shopee, atau konsultasi dulu melalui WhatsApp.' },
+    },
+    craft: {
+      one: 'tahun melayani pelanggan',
+      two: 'varian dalam katalog',
+      three: 'tahap cek sebelum kirim',
+      four: 'toko fisik & online',
+    },
+    gallery: {
+      kicker: 'Galeri',
+      title: 'Lihat lebih dekat.',
+      copy: 'Lihat sebagian varian yang tersedia. Untuk gitar, sound system, dan stok lainnya, silakan tanya langsung.',
+      all: 'Semua',
+    },
+    footer: {
+      kicker: 'Kontak',
+      title: 'Tanya stok<br/>dulu?',
+      copy: 'Butuh rebana, gitar, sound system, atau perlengkapan lain? Kirim kebutuhan Anda, kami bantu cek.',
+      shopee: 'Toko Shopee',
+      address: 'Alamat Toko',
+      fine: 'EKO MUSIK — toko musik muslim modern · harga & stok mengikuti toko resmi',
+      creditPrefix: 'Suara angklung:',
+    },
+    aria: { theme: 'Ganti tema', language: 'Ganti bahasa', close: 'Tutup', product: 'foto produk' },
+    chapters: {
+      rebana: {
+        title: 'Rebana',
+        desc: 'Pilihan rebana untuk majelis, sekolah, dan pemain hadroh. Tersedia beberapa ukuran, finishing, dan model baut.',
+      },
+      bedug: {
+        title: 'Bedug',
+        desc: 'Pilihan bedug kayu untuk masjid, majelis, dan acara. Tanyakan ukuran serta ketersediaan sebelum datang.',
+      },
+      darbuka: {
+        title: 'Darbuka',
+        desc: 'Pilihan darbuka untuk latihan dan pengiring. Cocok untuk pemain yang membutuhkan respons cepat dan nada tegas.',
+      },
+      keprak: {
+        title: 'Keprak',
+        desc: 'Keprak untuk menjaga tempo dalam permainan hadroh. Ringkas dibawa dan mudah dipakai latihan.',
+      },
+      angklung: {
+        title: 'Angklung',
+        desc: 'Angklung untuk sekolah, komunitas, dan acara. Bisa satuan per nada atau set — coba nadanya langsung di halaman ini.',
+      },
+    },
+  },
+  en: {
+    meta: {
+      title: 'EKO MUSIK — Modern Muslim Music Store',
+      description: 'EKO MUSIK — a modern Muslim music store: rebana, guitars, sound systems, and musical accessories. Ask before you buy.',
+    },
+    nav: { instruments: 'Instruments', process: 'Service', gallery: 'Gallery', contact: 'Contact' },
+    hero: {
+      kicker: 'Muslim Music Store · Modern',
+      title: `Music for gatherings,<br/><em>practice, and the stage.</em>`,
+      sub: 'Rebana, guitars, sound systems, and musical accessories — choose what fits, then ask us about availability.',
+      primary: 'View collection',
+      secondary: 'Ask about stock',
+      hint: 'touch the instruments · scroll',
+    },
+    acts: {
+      rebana: {
+        kicker: '01 — Rebana',
+        title: 'Rebana for<br/>hadroh and gatherings.',
+        copy: 'Available in several sizes and finishes. Suitable for regular gatherings, schools, and events.',
+      },
+      darbuka: {
+        kicker: '02 — Darbuka',
+        title: 'Darbuka for<br/>a lively rhythm.',
+        copy: 'A selection of responsive darbukas for practice, qasidah accompaniment, or stage use.',
+      },
+      bedug: {
+        kicker: '03 — Bedug',
+        title: 'Bedug for<br/>mosques and events.',
+        copy: 'Wooden bedug options with a big sound. Sizes can be matched to the room and use case.',
+      },
+      angklung: {
+        kicker: '04 — Angklung',
+        title: 'Angklung for<br/>schools and communities.',
+        copy: 'One tube, one note. Available individually or as a set — touch the model to try the sound.',
+      },
+    },
+    collection: {
+      kicker: 'Collection',
+      title: 'Instruments available in store.',
+      copy: 'Besides traditional percussion, we also help with guitars, sound systems, and supporting equipment. Ask for current stock on WhatsApp.',
+    },
+    process: {
+      kicker: 'Store service',
+      title: 'Easier shopping, from choosing the right instrument to getting it ready to use.',
+      one: { title: 'Define your needs', copy: 'For gatherings, schools, personal practice, or event sound — we help point you to the right option.' },
+      two: { title: 'Check stock and sizes', copy: 'Ask about variants, sizes, colors, and price ranges before visiting the store or checking out online.' },
+      three: { title: 'Check the instrument', copy: 'We check basic condition and completeness before the item is handed over or shipped.' },
+      four: { title: 'Pickup or delivery', copy: 'Visit the store, order through Shopee, or consult first through WhatsApp.' },
+    },
+    craft: {
+      one: 'years serving customers',
+      two: 'variants in the catalogue',
+      three: 'checks before shipping',
+      four: 'physical & online store',
+    },
+    gallery: {
+      kicker: 'Gallery',
+      title: 'Take a closer look.',
+      copy: 'See some of the available variants. For guitars, sound systems, and other stock, please ask us directly.',
+      all: 'All',
+    },
+    footer: {
+      kicker: 'Contact',
+      title: 'Want to ask<br/>about stock?',
+      copy: 'Need a rebana, guitar, sound system, or other equipment? Send us what you need and we will check it.',
+      shopee: 'Shopee Store',
+      address: 'Store Location',
+      fine: 'EKO MUSIK — modern Muslim music store · prices and stock follow the official store',
+      creditPrefix: 'Angklung audio:',
+    },
+    aria: { theme: 'Switch theme', language: 'Switch language', close: 'Close', product: 'product photo' },
+    chapters: {
+      rebana: {
+        title: 'Rebana',
+        desc: 'Rebana options for gatherings, schools, and hadroh players. Available in several sizes, finishes, and fitting styles.',
+      },
+      bedug: {
+        title: 'Bedug',
+        desc: 'Wooden bedug options for mosques, gatherings, and events. Ask about size and availability before visiting.',
+      },
+      darbuka: {
+        title: 'Darbuka',
+        desc: 'Darbuka options for practice and accompaniment, for players who need quick response and clear articulation.',
+      },
+      keprak: {
+        title: 'Keprak',
+        desc: 'Keprak helps keep tempo in hadroh playing. It is compact to carry and easy to use in practice.',
+      },
+      angklung: {
+        title: 'Angklung',
+        desc: 'Angklung for schools, communities, and events. Available per note or as a set — try the notes directly on this page.',
+      },
+    },
+  },
+};
+const langToggle = document.getElementById('lang-toggle')!;
+const langParam = new URLSearchParams(location.search).get('lang');
+let storedLang: string | null = null;
+try { storedLang = localStorage.getItem('eko-lang'); } catch {}
+let lang: Lang = langParam === 'en' || langParam === 'id'
+  ? langParam
+  : storedLang === 'en' ? 'en' : 'id';
+let pxLayers: HTMLElement[] = [];
+
+function t(path: string): string {
+  let value: unknown = I18N[lang];
+  for (const part of path.split('.')) value = (value as Record<string, unknown> | undefined)?.[part];
+  return typeof value === 'string' ? value : path;
+}
+const chapterTitle = (cat: string) => t(`chapters.${cat}.title`);
+const chapterDesc = (cat: string) => t(`chapters.${cat}.desc`);
+
 /* ================= CATALOG DATA ================= */
 type Img = { src: string; kind: string };
 type Variant = { id: string; images: Img[] };
@@ -44,73 +253,49 @@ const pickImgs = (v: Variant[], n = 3): Img[] => {
 };
 
 /* ================= CHAPTERS ================= */
-const CHAPTERS: { cat: string; title: string; desc: string }[] = [
-  {
-    cat: 'rebana',
-    title: 'Rebana',
-    desc: 'Tulang punggung majelis. Frame mahoni yang ringan di pangkuan, membran kambing yang menjawab lembutnya tepakan — dari hadroh pelan sampai qosidah cepat.',
-  },
-  {
-    cat: 'bedug',
-    title: 'Bedug',
-    desc: 'Suara paling tua di kampung. Barel kayu beranyaman tali, dipukul sekali dan seluruh gang tahu waktunya sudah tiba.',
-  },
-  {
-    cat: 'darbuka',
-    title: 'Darbuka',
-    desc: 'Yang menari di atas irama. Cawan sempit, nada tajam — ka-nya melesat di sela-sela pukulan rebana seperti percikan.',
-  },
-  {
-    cat: 'keprak',
-    title: 'Keprak',
-    desc: 'Kecil tapi pemegang tempo. Suara keringnya memagari irama agar seluruh pemain tetap dalam satu langkah.',
-  },
-  {
-    cat: 'angklung',
-    title: 'Angklung',
-    desc: 'Bambu yang digoyang menjadi nada. Satu alat satu nada — dimainkan bersama, berubah menjadi melodi yang utuh.',
-  },
-];
+const CHAPTER_CATS = ['rebana', 'bedug', 'darbuka', 'keprak', 'angklung'];
 
 function buildChapters() {
   const host = document.getElementById('chapter-list')!;
-  CHAPTERS.forEach((c, idx) => {
-    const variants = catalog[c.cat] ?? [];
+  host.innerHTML = '';
+  CHAPTER_CATS.forEach((cat, idx) => {
+    const title = chapterTitle(cat);
+    const variants = catalog[cat] ?? [];
     const imgs = pickImgs(variants);
     const chips = variants.slice(0, 5).map((v) => `<span>${pretty(v.id)}</span>`).join('');
     const layers = imgs
       .map((im, i) => {
         const arch = i === 0 ? ' px-arch' : '';
         return `<div class="px-layer px-${i + 1}${arch}" data-speed="${[0.06, -0.1, 0.14][i]}">
-          <img src="/${im.src}" alt="${c.title} — ${pretty((im as any).variant ?? '')}" loading="lazy"/></div>`;
+          <img src="/${im.src}" alt="${title} — ${pretty((im as any).variant ?? '')}" loading="lazy"/></div>`;
       })
       .join('');
     host.insertAdjacentHTML(
       'beforeend',
-      `<article class="chapter">
+      `<article class="chapter" data-num="0${idx + 1}">
         <div class="chapter-copy">
-          <span class="chapter-index">0${idx + 1} / ${c.cat.toUpperCase()}</span>
-          <h3>${c.title}</h3>
-          <p class="chapter-desc">${c.desc}</p>
+          <span class="chapter-index">0${idx + 1} / ${cat.toUpperCase()}</span>
+          <h3>${title}</h3>
+          <p class="chapter-desc">${chapterDesc(cat)}</p>
           <div class="chapter-variants">${chips}</div>
         </div>
         <div class="chapter-media">${layers}</div>
       </article>`
     );
   });
+  pxLayers = [...document.querySelectorAll<HTMLElement>('.px-layer')];
 }
-buildChapters();
 
 /* ================= GALLERY ================= */
 function buildGallery() {
   const chipsHost = document.getElementById('chips')!;
   const grid = document.getElementById('grid')!;
+  chipsHost.innerHTML = '';
+  grid.innerHTML = '';
   const cats = Object.keys(catalog);
-  const allCards: { el: HTMLElement; cat: string }[] = [];
 
   const render = (filter: string) => {
     grid.innerHTML = '';
-    allCards.length = 0;
     for (const cat of cats) {
       if (filter !== 'semua' && cat !== filter) continue;
       for (const v of catalog[cat]) {
@@ -119,13 +304,13 @@ function buildGallery() {
           v.images.find((i) => i.kind === 'photo') ??
           v.images[0];
         if (!hero) continue;
+        const title = chapterTitle(cat);
         const el = document.createElement('figure');
         el.className = 'card';
-        el.innerHTML = `<img src="/${hero.src}" alt="${cat} ${pretty(v.id)}" loading="lazy"/>
-          <figcaption class="card-cap">${cat} · ${pretty(v.id)}</figcaption>`;
+        el.innerHTML = `<img src="/${hero.src}" alt="${title} ${pretty(v.id)}" loading="lazy"/>
+          <figcaption class="card-cap">${title} · ${pretty(v.id)}</figcaption>`;
         el.addEventListener('click', () => openLightbox(hero.src));
         grid.appendChild(el);
-        allCards.push({ el, cat });
       }
     }
     observeCards();
@@ -134,7 +319,7 @@ function buildGallery() {
   ['semua', ...cats].forEach((c, i) => {
     const b = document.createElement('button');
     b.className = 'chip' + (i === 0 ? ' active' : '');
-    b.textContent = c;
+    b.textContent = c === 'semua' ? t('gallery.all') : chapterTitle(c);
     b.addEventListener('click', () => {
       chipsHost.querySelectorAll('.chip').forEach((x) => x.classList.remove('active'));
       b.classList.add('active');
@@ -152,7 +337,35 @@ function observeCards() {
   );
   document.querySelectorAll('.card:not(.in)').forEach((c) => io.observe(c));
 }
-buildGallery();
+
+function applyLanguage(next: Lang = lang, persist = false) {
+  lang = next;
+  if (persist) {
+    try { localStorage.setItem('eko-lang', lang); } catch {}
+  }
+  document.documentElement.lang = lang;
+  document.title = t('meta.title');
+  document.querySelector('meta[name="description"]')?.setAttribute('content', t('meta.description'));
+  document.querySelectorAll<HTMLElement>('[data-i18n]').forEach((el) => {
+    el.textContent = t(el.dataset.i18n!);
+  });
+  document.querySelectorAll<HTMLElement>('[data-i18n-html]').forEach((el) => {
+    el.innerHTML = t(el.dataset.i18nHtml!);
+  });
+  document.querySelectorAll<HTMLElement>('[data-lang-option]').forEach((el) => {
+    el.classList.toggle('active', el.dataset.langOption === lang);
+  });
+  themeBtn.setAttribute('aria-label', t('aria.theme'));
+  langToggle.setAttribute('aria-label', t('aria.language'));
+  lbImg.alt = t('aria.product');
+  lb.querySelector('.lb-close')!.setAttribute('aria-label', t('aria.close'));
+  buildChapters();
+  buildGallery();
+}
+
+langToggle.addEventListener('click', () => {
+  applyLanguage(lang === 'id' ? 'en' : 'id', true);
+});
 
 /* ================= LIGHTBOX ================= */
 const lb = document.getElementById('lightbox') as HTMLDialogElement;
@@ -163,6 +376,8 @@ function openLightbox(src: string) {
 }
 lb.querySelector('.lb-close')!.addEventListener('click', () => lb.close());
 lb.addEventListener('click', (e) => { if (e.target === lb) lb.close(); });
+
+applyLanguage();
 
 /* ================= COUNT-UP ================= */
 {
@@ -234,23 +449,111 @@ shadow.rotation.x = -Math.PI / 2;
 shadow.position.y = -1.35;
 scene.add(shadow);
 
+// aura geometri Islami + partikel lembut di belakang instrumen
+const aura = new THREE.Group();
+const ringMat = new THREE.MeshBasicMaterial({ color: 0xd6ad5c, transparent: true, opacity: 0.22, depthWrite: false });
+const ringMatGreen = new THREE.MeshBasicMaterial({ color: 0x61d6ad, transparent: true, opacity: 0.14, depthWrite: false });
+const ringA = new THREE.Mesh(new THREE.TorusGeometry(1.36, 0.008, 12, 180), ringMat);
+const ringB = new THREE.Mesh(new THREE.TorusGeometry(1.68, 0.006, 12, 180), ringMatGreen);
+ringA.rotation.x = Math.PI / 2.7;
+ringB.rotation.x = Math.PI / 2.25;
+ringB.rotation.y = 0.34;
+aura.add(ringA, ringB);
+{
+  const points: THREE.Vector3[] = [];
+  for (let i = 0; i <= 16; i++) {
+    const radius = i % 2 === 0 ? 1.52 : 0.72;
+    const angle = (i % 16) / 16 * Math.PI * 2 + Math.PI / 16;
+    points.push(new THREE.Vector3(Math.cos(angle) * radius, Math.sin(angle) * radius, -0.05));
+  }
+  const star = new THREE.Line(
+    new THREE.BufferGeometry().setFromPoints(points),
+    new THREE.LineBasicMaterial({ color: 0xd6ad5c, transparent: true, opacity: 0.2 })
+  );
+  aura.add(star);
+}
+{
+  const count = 120;
+  const positions = new Float32Array(count * 3);
+  for (let i = 0; i < count; i++) {
+    const radius = 0.8 + Math.random() * 1.55;
+    const angle = Math.random() * Math.PI * 2;
+    positions[i * 3] = Math.cos(angle) * radius;
+    positions[i * 3 + 1] = Math.sin(angle) * radius * 0.82;
+    positions[i * 3 + 2] = -0.5 - Math.random() * 1.4;
+  }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+  const particles = new THREE.Points(
+    geometry,
+    new THREE.PointsMaterial({ color: 0xd9c58c, size: 0.018, transparent: true, opacity: 0.42, depthWrite: false })
+  );
+  aura.add(particles);
+}
+aura.visible = false;
+scene.add(aura);
+
 // load models
 const loader = new GLTFLoader();
 loader.setMeshoptDecoder(MeshoptDecoder);
-type Rig = { root: THREE.Group; spin: number; tilt: THREE.Euler };
+type Rig = { root: THREE.Group; inner: THREE.Group; spin: number; tilt: THREE.Euler };
 const rigs: Record<string, Rig> = {};
 const MODELS: Record<string, { url: string; tilt: [number, number, number]; spin: number; fit: number }> = {
-  rebana:  { url: '/models/tripo-c.glb', tilt: [0.18, 0.55, -0.04], spin: 1.0, fit: 2.3 },
-  darbuka: { url: '/models/tripo-a.glb', tilt: [0.04, 0, -0.02], spin: 1.0, fit: 2.45 },
-  bedug:   { url: '/models/tripo-b.glb', tilt: [0.42, 0, -0.1],  spin: 0.8, fit: 2.3 },
+  rebana:   { url: '/models/tripo-c.glb',  tilt: [0.18, 0.55, -0.04], spin: 1.0, fit: 2.3 },
+  darbuka:  { url: '/models/tripo-a.glb',  tilt: [0.04, 0, -0.02],    spin: 1.0, fit: 2.45 },
+  bedug:    { url: '/models/tripo-b.glb',  tilt: [0.42, 0, -0.1],     spin: 0.8, fit: 2.3 },
+  angklung: { url: '/models/angklung.glb', tilt: [0.04, 0.12, -0.02], spin: 0.7, fit: 2.55 },
 };
 
-await Promise.all(
+function makeBambooTexture() {
+  const c = document.createElement('canvas');
+  c.width = 256;
+  c.height = 256;
+  const g = c.getContext('2d')!;
+  g.fillStyle = '#c79a5d';
+  g.fillRect(0, 0, 256, 256);
+  for (let x = 0; x < 256; x += 3) {
+    const wave = Math.sin(x * 0.19) * 0.5 + Math.sin(x * 0.047) * 0.5;
+    g.strokeStyle = `rgba(82,45,16,${0.055 + Math.abs(wave) * 0.045})`;
+    g.beginPath();
+    g.moveTo(x + wave * 2, 0);
+    g.bezierCurveTo(x - wave * 4, 82, x + wave * 5, 164, x + wave * 2, 256);
+    g.stroke();
+  }
+  for (let y = 30; y < 256; y += 64) {
+    const grad = g.createLinearGradient(0, y - 5, 0, y + 7);
+    grad.addColorStop(0, 'rgba(84,48,18,0)');
+    grad.addColorStop(0.5, 'rgba(84,48,18,.24)');
+    grad.addColorStop(1, 'rgba(255,232,176,.12)');
+    g.fillStyle = grad;
+    g.fillRect(0, y - 5, 256, 13);
+  }
+  const texture = new THREE.CanvasTexture(c);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.wrapS = THREE.RepeatWrapping;
+  texture.wrapT = THREE.RepeatWrapping;
+  texture.repeat.set(2, 3);
+  return texture;
+}
+
+void Promise.all(
   Object.entries(MODELS).map(([name, cfg]) =>
     new Promise<void>((resolve) => {
       loader.load(cfg.url, (g) => {
         const root = new THREE.Group();
         const inner = g.scene;
+        if (name === 'angklung') {
+          const bambooMaterial = new THREE.MeshStandardMaterial({
+            map: makeBambooTexture(),
+            color: 0xd7ad6d,
+            roughness: 0.72,
+            metalness: 0,
+            side: THREE.DoubleSide,
+          });
+          inner.traverse((obj) => {
+            if ((obj as THREE.Mesh).isMesh) (obj as THREE.Mesh).material = bambooMaterial;
+          });
+        }
         // normalisasi: fit ke ukuran target, pusatkan ke origin
         const box = new THREE.Box3().setFromObject(inner);
         const size = box.getSize(new THREE.Vector3());
@@ -261,7 +564,7 @@ await Promise.all(
         root.add(inner);
         root.visible = false;
         scene.add(root);
-        rigs[name] = { root, spin: cfg.spin, tilt: new THREE.Euler(...cfg.tilt) };
+        rigs[name] = { root, inner, spin: cfg.spin, tilt: new THREE.Euler(...cfg.tilt) };
         resolve();
       }, undefined, () => resolve());
     })
@@ -269,36 +572,61 @@ await Promise.all(
 );
 
 /* ================= INSTRUMENT SOUND ================= */
-type InstrumentName = 'rebana' | 'darbuka' | 'bedug';
-const SOUND_SRC: Record<InstrumentName, string> = {
+type InstrumentName = 'rebana' | 'darbuka' | 'bedug' | 'angklung';
+type DrumInstrumentName = Exclude<InstrumentName, 'angklung'>;
+const SOUND_SRC: Record<DrumInstrumentName, string> = {
   rebana: '/audio/rebana.mp3',
   darbuka: '/audio/darbuka.mp3',
   bedug: '/audio/bedug.mp3',
 };
-const pulses: Record<InstrumentName, number> = { rebana: 0, darbuka: 0, bedug: 0 };
-const audioPools = {} as Record<InstrumentName, HTMLAudioElement[]>;
-const audioCursors: Record<InstrumentName, number> = { rebana: 0, darbuka: 0, bedug: 0 };
+const ANGKLUNG_NOTES = [
+  { x: -0.633, src: '/audio/angklung-live-c4.mp3' },
+  { x: -0.411, src: '/audio/angklung-live-d4.mp3' },
+  { x: -0.189, src: '/audio/angklung-live-e4.mp3' },
+  { x: -0.001, src: '/audio/angklung-live-f4.mp3' },
+  { x: 0.187, src: '/audio/angklung-live-g4.mp3' },
+  { x: 0.375, src: '/audio/angklung-live-a4.mp3' },
+  { x: 0.546, src: '/audio/angklung-live-b4.mp3' },
+  { x: 0.717, src: '/audio/angklung-live-c5.mp3' },
+] as const;
+const pulses: Record<InstrumentName, number> = { rebana: 0, darbuka: 0, bedug: 0, angklung: 0 };
+const audioPools = new Map<string, HTMLAudioElement[]>();
+const audioCursors = new Map<string, number>();
 
-function instrumentAudioPool(name: InstrumentName) {
-  audioPools[name] ??= Array.from({ length: 3 }, () => {
-    const audio = new Audio(SOUND_SRC[name]);
-    audio.preload = 'auto';
-    audio.volume = 0.88;
-    audio.load();
-    return audio;
-  });
-  return audioPools[name];
+function audioPool(src: string) {
+  let pool = audioPools.get(src);
+  if (!pool) {
+    pool = Array.from({ length: 2 }, () => {
+      const audio = new Audio(src);
+      audio.preload = 'auto';
+      audio.volume = 0.88;
+      audio.load();
+      return audio;
+    });
+    audioPools.set(src, pool);
+  }
+  return pool;
 }
 
-for (const name of Object.keys(SOUND_SRC) as InstrumentName[]) instrumentAudioPool(name);
+for (const src of [...Object.values(SOUND_SRC), ...ANGKLUNG_NOTES.map((note) => note.src)]) audioPool(src);
 
-function playInstrumentSound(name: InstrumentName) {
-  const pool = instrumentAudioPool(name);
-  const audio = pool[audioCursors[name] % pool.length];
-  audioCursors[name] += 1;
+function playAudio(src: string) {
+  const pool = audioPool(src);
+  const cursor = audioCursors.get(src) ?? 0;
+  const audio = pool[cursor % pool.length];
+  audioCursors.set(src, cursor + 1);
   audio.pause();
   audio.currentTime = 0;
   void audio.play().catch(() => {});
+}
+
+function playInstrumentSound(name: InstrumentName, noteIndex?: number) {
+  if (name === 'angklung') {
+    const index = Math.min(ANGKLUNG_NOTES.length - 1, Math.max(0, noteIndex ?? 3));
+    playAudio(ANGKLUNG_NOTES[index].src);
+    return;
+  }
+  playAudio(SOUND_SRC[name]);
 }
 
 const raycaster = new THREE.Raycaster();
@@ -306,16 +634,17 @@ const pointer = new THREE.Vector2();
 const pickBox = new THREE.Box3();
 const pickSphere = new THREE.Sphere();
 const pickCenter = new THREE.Vector3();
-function pickInstrument(clientX: number, clientY: number): InstrumentName | null {
+type InstrumentPick = { name: InstrumentName; distance: number; point: THREE.Vector3 };
+function pickInstrument(clientX: number, clientY: number): InstrumentPick | null {
   pointer.set((clientX / innerWidth) * 2 - 1, -(clientY / innerHeight) * 2 + 1);
   raycaster.setFromCamera(pointer, camera);
-  let best: { name: InstrumentName; distance: number } | null = null;
+  let best: InstrumentPick | null = null;
   for (const name of Object.keys(rigs) as InstrumentName[]) {
     const rig = rigs[name];
     if (!rig?.root.visible) continue;
     const hit = raycaster.intersectObject(rig.root, true)[0];
     if (hit) {
-      if (!best || hit.distance < best.distance) best = { name, distance: hit.distance };
+      if (!best || hit.distance < best.distance) best = { name, distance: hit.distance, point: hit.point.clone() };
       continue;
     }
 
@@ -326,21 +655,68 @@ function pickInstrument(clientX: number, clientY: number): InstrumentName | null
     pickCenter.copy(pickSphere.center).sub(raycaster.ray.origin);
     const alongRay = pickCenter.dot(raycaster.ray.direction);
     const missDistance = raycaster.ray.distanceToPoint(pickSphere.center);
-    if (alongRay > 0 && missDistance <= pickSphere.radius * 0.78) {
+    if (alongRay > 0 && missDistance <= pickSphere.radius * 0.9) {
       const distance = raycaster.ray.origin.distanceTo(pickSphere.center) + missDistance;
-      if (!best || distance < best.distance) best = { name, distance };
+      const point = raycaster.ray.at(alongRay, new THREE.Vector3());
+      if (!best || distance < best.distance) best = { name, distance, point };
     }
   }
-  return best?.name ?? null;
+  return best;
 }
 
-addEventListener('click', (event) => {
-  const targetEl = event.target as HTMLElement | null;
+function pickAngklungNote(point: THREE.Vector3) {
+  const rig = rigs.angklung;
+  if (!rig) return 3;
+  const local = rig.inner.worldToLocal(point.clone());
+  let bestIndex = 3;
+  let bestDistance = Infinity;
+  ANGKLUNG_NOTES.forEach((note, index) => {
+    const distance = Math.abs(local.x - note.x);
+    if (distance < bestDistance) {
+      bestDistance = distance;
+      bestIndex = index;
+    }
+  });
+  return bestIndex;
+}
+
+function triggerInstrumentAt(clientX: number, clientY: number, targetEl: HTMLElement | null) {
   if (targetEl?.closest('a, button, dialog, input, textarea, select')) return;
-  const name = pickInstrument(event.clientX, event.clientY);
-  if (!name) return;
-  pulses[name] = 1;
-  playInstrumentSound(name);
+  const pick = pickInstrument(clientX, clientY);
+  if (!pick) return;
+  pulses[pick.name] = 1;
+  playInstrumentSound(pick.name, pick.name === 'angklung' ? pickAngklungNote(pick.point) : undefined);
+}
+
+// Safari mobile tidak selalu mengirim click untuk div non-interaktif.
+// Untuk touch, picu dari pointerup dengan toleransi gerakan kecil; click tetap dipakai untuk mouse/pen.
+let touchStart: { x: number; y: number; time: number } | null = null;
+let lastTouchTrigger: { x: number; y: number; time: number } | null = null;
+addEventListener('pointerdown', (event) => {
+  if (event.pointerType === 'touch') {
+    touchStart = { x: event.clientX, y: event.clientY, time: performance.now() };
+  }
+}, { passive: true });
+addEventListener('pointercancel', () => { touchStart = null; }, { passive: true });
+addEventListener('pointerup', (event) => {
+  if (event.pointerType !== 'touch' || !touchStart) return;
+  const dx = event.clientX - touchStart.x;
+  const dy = event.clientY - touchStart.y;
+  const elapsed = performance.now() - touchStart.time;
+  touchStart = null;
+  if (dx * dx + dy * dy > 18 * 18 || elapsed > 800) return;
+  lastTouchTrigger = { x: event.clientX, y: event.clientY, time: performance.now() };
+  triggerInstrumentAt(event.clientX, event.clientY, event.target as HTMLElement | null);
+}, { passive: true });
+addEventListener('click', (event) => {
+  // pointerup touch sudah memicu lebih dulu; hindari bunyi ganda saat click menyusul.
+  // Safari/mobile masih punya click delay, jadi cocokkan juga koordinatnya.
+  if (lastTouchTrigger) {
+    const dx = event.clientX - lastTouchTrigger.x;
+    const dy = event.clientY - lastTouchTrigger.y;
+    if (dx * dx + dy * dy <= 24 * 24 && performance.now() - lastTouchTrigger.time < 900) return;
+  }
+  triggerInstrumentAt(event.clientX, event.clientY, event.target as HTMLElement | null);
 }, { passive: true });
 
 /* ================= SCROLL ENGINE ================= */
@@ -366,12 +742,11 @@ function reelProgress() {
 
 // window aktif tiap model dalam progress reel: [start, end]
 const WINDOWS: [string, number, number][] = [
-  ['rebana', 0.0, 0.46],
-  ['darbuka', 0.46, 0.75],
-  ['bedug', 0.75, 1.001],
+  ['rebana', 0.0, 0.38],
+  ['darbuka', 0.38, 0.63],
+  ['bedug', 0.63, 0.82],
+  ['angklung', 0.82, 1.001],
 ];
-
-const pxLayers = [...document.querySelectorAll<HTMLElement>('.px-layer')];
 
 function frame(t: number) {
   target = reelProgress();
@@ -395,9 +770,12 @@ function frame(t: number) {
   const time = t / 1000;
   const aspect = innerWidth / innerHeight;
   const compact = aspect <= 1.1;
-  const sideX = compact ? 0.18 : 1.25;
-  const baseY = compact ? -0.58 : 0;
+  const sideX = compact ? 0.14 : 1.32;
+  const heroCenter = 1 - clamp01(smooth / 0.13);
+  const baseY = compact ? -0.58 : -0.06;
   const scaleBase = compact ? 0.52 : 1;
+  let activeName: InstrumentName | null = null;
+  let activeVisibility = 0;
 
   for (const [name, r] of Object.entries(rigs)) {
     const win = WINDOWS.find(([n]) => n === name)!;
@@ -414,18 +792,34 @@ function frame(t: number) {
     r.root.rotation.y += (smooth * Math.PI * 2.6 + time * 0.06) * r.spin;
     const pop = ease(clamp01(vis * 1.4));
     r.root.position.set(
-      sideX,
-      baseY + (1 - pop) * -2.4 + Math.sin(time * 0.9) * 0.045,
+      sideX * (1 - heroCenter),
+      baseY - heroCenter * (compact ? 0.08 : 1.28) + (1 - pop) * -2.4 + Math.sin(time * 0.9) * 0.045,
       0
     );
+    if (vis > activeVisibility) {
+      activeVisibility = vis;
+      activeName = name as InstrumentName;
+    }
     const hitPulse = pulses[name as InstrumentName] ?? 0;
-    const s = scaleBase * (0.82 + pop * 0.18) * (name === 'rebana' ? 1.05 : 1.0);
+    const heroScale = 1 - heroCenter * (compact ? 0.04 : 0.32);
+    const s = scaleBase * heroScale * (0.82 + pop * 0.18) * (name === 'rebana' ? 1.05 : 1.0);
     r.root.scale.setScalar(s * (0.9 + local * 0.1) * (1 + hitPulse * 0.07));
     pulses[name as InstrumentName] = hitPulse * 0.86;
   }
 
-  // shadow follows active model
-  shadow.position.x = sideX;
+  // aura dan shadow mengikuti model aktif
+  if (activeName && rigs[activeName]?.root.visible) {
+    const activeRoot = rigs[activeName].root;
+    aura.visible = true;
+    aura.position.set(activeRoot.position.x, activeRoot.position.y + 0.04, -0.72);
+    aura.rotation.z = time * 0.055;
+    aura.rotation.y = Math.sin(time * 0.18) * 0.08;
+    aura.scale.setScalar((compact ? 0.72 : 1.02) * activeRoot.scale.x);
+    shadow.position.x = activeRoot.position.x;
+  } else {
+    aura.visible = false;
+    shadow.position.x = sideX * (1 - heroCenter);
+  }
   shadow.position.y = compact ? -1.42 : -1.35;
   (shadow.material as THREE.MeshBasicMaterial).opacity =
     document.documentElement.dataset.theme === 'dark' ? 0.55 : 0.35;
